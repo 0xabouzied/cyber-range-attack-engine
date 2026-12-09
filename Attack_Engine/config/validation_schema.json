@@ -1,0 +1,176 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shared Security Execution Record",
+  "description": "Execution record produced by the Attack Engine for one scenario action.",
+  "type": "object",
+  "required": [
+    "experiment_id",
+    "run_id",
+    "scenario_id",
+    "action_id",
+    "timestamp",
+    "duration_ms",
+    "execution",
+    "reproduction",
+    "expected_behavior",
+    "evidence",
+    "preliminary_validation",
+    "platform_validation_pending"
+  ],
+  "properties": {
+    "experiment_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "scenario_id": {
+      "type": "string",
+      "pattern": "^SCN-[0-9]{3,}$"
+    },
+    "action_id": {
+      "type": "string",
+      "pattern": "^ACT-[0-9]{3,}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "duration_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "execution": {
+      "type": "object",
+      "required": [
+        "executed",
+        "status",
+        "started_at",
+        "finished_at",
+        "error"
+      ],
+      "properties": {
+        "executed": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["completed", "failed"]
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "finished_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "error": {
+          "type": ["string", "null"]
+        }
+      },
+      "additionalProperties": true
+    },
+    "reproduction": {
+      "type": "object",
+      "required": ["method", "url", "headers"],
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "GET", "POST", "PUT", "PATCH",
+            "DELETE", "HEAD", "OPTIONS"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "headers": {
+          "type": "object",
+          "required": [
+            "Cookie",
+            "x-simulation-mode",
+            "x-scenario-id",
+            "x-intent"
+          ],
+          "properties": {
+            "Cookie": {
+              "type": "string",
+              "pattern": "^session_id=[0-9a-fA-F-]{36}$"
+            },
+            "x-simulation-mode": {
+              "type": "string",
+              "const": "vulnerable"
+            },
+            "x-scenario-id": {
+              "type": "string"
+            },
+            "x-intent": {
+              "type": "string",
+              "const": "attack"
+            }
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "body": {
+          "type": ["object", "array", "string", "null"]
+        }
+      },
+      "additionalProperties": true
+    },
+    "expected_behavior": {
+      "type": ["string", "object", "null"]
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "action_id",
+        "status_code",
+        "headers",
+        "body"
+      ],
+      "properties": {
+        "action_id": {
+          "type": "string"
+        },
+        "status_code": {
+          "type": ["integer", "null"]
+        },
+        "headers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "body": {
+          "type": ["string", "null"]
+        }
+      },
+      "additionalProperties": true
+    },
+    "preliminary_validation": {
+      "type": "object",
+      "required": ["request_sent", "response_received"],
+      "properties": {
+        "request_sent": {
+          "type": "boolean"
+        },
+        "response_received": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "platform_validation_pending": {
+      "type": "boolean",
+      "const": true
+    }
+  },
+  "additionalProperties": true
+}

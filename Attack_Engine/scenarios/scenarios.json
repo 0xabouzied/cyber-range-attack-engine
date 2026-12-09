@@ -1,0 +1,37 @@
+{
+    "scenarios": [
+        {
+            "id": "SCN-026",
+            "name": "Directory Traversal",
+            "intent": "attack",
+            "actions": [
+                {
+                    "action_id": "ACT-001",
+                    "method": "GET",
+                    "endpoint": "/index.php",
+                    "params": {
+                        "page": "../../../../etc/passwd"
+                    },
+                    "payload": "../../../../etc/passwd"
+                }
+            ]
+        },
+        {
+            "id": "SCN-029",
+            "name": "IDOR Access Attempt",
+            "intent": "attack",
+            "actions": [
+                {
+                    "action_id": "ACT-001",
+                    "method": "GET",
+                    "endpoint": "/api/v1/profile",
+                    "params": {
+                        "user_id": 102
+                    },
+                    "payload": "user_id=102"
+                }
+            ]
+        }
+    ]
+}
+

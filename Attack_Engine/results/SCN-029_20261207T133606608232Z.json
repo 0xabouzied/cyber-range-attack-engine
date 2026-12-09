@@ -1,0 +1,33 @@
+[
+    {
+        "scenario_id": "SCN-029",
+        "action_id": "ACT-001",
+        "session_id": "e8af3db6-b540-4225-b7fb-eb6b7fc2cc79",
+        "execution": {
+            "started_at": "2026-12-07T13:36:04.579736+00:00",
+            "finished_at": "2026-12-07T13:36:06.608232+00:00",
+            "error": {
+                "type": "ConnectionError",
+                "message": "HTTPConnectionPool(host='127.0.0.1', port=8765): Max retries exceeded with url: /api/v1/profile?user_id=102 (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000027C43CC8E50>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))"
+            }
+        },
+        "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:8765/api/v1/profile?user_id=102",
+            "headers": {
+                "Cookie": "session_id=e8af3db6-b540-4225-b7fb-eb6b7fc2cc79",
+                "x-simulation-mode": "vulnerable",
+                "x-scenario-id": "SCN-029",
+                "x-intent": "attack"
+            },
+            "body": null
+        },
+        "response": {
+            "response_received": false,
+            "status_code": null,
+            "headers": {},
+            "body": null,
+            "duration_ms": null
+        }
+    }
+]
